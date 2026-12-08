@@ -21,8 +21,10 @@ REVOKE ALL ON FUNCTION public.is_admin() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.is_admin() TO authenticated;
 
 -- 2) DAFTARKAN AKUN ADMIN (ganti email dengan email admin Anda) ---------
--- INSERT INTO public.admin_users (user_id)
---   SELECT id FROM auth.users WHERE email = 'admin@contoh.id';
+-- Prasyarat: akun sudah dibuat di Authentication > Users (Add user > centang Auto Confirm).
+INSERT INTO public.admin_users (user_id)
+  SELECT id FROM auth.users WHERE email = 'achfas91@gmail.com'
+  ON CONFLICT (user_id) DO NOTHING;
 
 -- 3) Validasi data di sisi server (bukan hanya di browser) --------------
 ALTER TABLE public.pendaftaran_haji
